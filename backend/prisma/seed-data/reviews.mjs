@@ -1,0 +1,15 @@
+// ⚠️ SAMPLE REVIEWS — these are placeholders so the design is complete.
+// Replace them with real, verifiable guest reviews before you publish the site.
+// Trek ratings shown across the site are calculated from this list.
+export const reviews = [
+  { id: 1, name: 'Hannah R.', country: 'Germany', trek: 'everest-base-camp', rating: 5, date: 'Nov 2025', title: 'Worth every step', text: 'Our guide set a gentle pace and the acclimatization days made a huge difference. Sunrise at Kala Patthar was unforgettable. The whole team looked after us brilliantly.' },
+  { id: 2, name: 'James T.', country: 'United Kingdom', trek: 'annapurna-circuit', rating: 5, date: 'Oct 2025', title: 'Crossing Thorong La', text: 'The scenery changes every day, and the pre-dawn pass crossing was a highlight of my life. Great communication before the trip and a fantastic guide.' },
+  { id: 3, name: 'Marie L.', country: 'France', trek: 'langtang-valley', rating: 5, date: 'Apr 2026', title: 'Perfect first trek', text: 'I was nervous as a beginner but the trail was well paced and the lodges were warm and friendly. Kyanjin Ri at sunrise was magical.' },
+  { id: 4, name: 'Daniel K.', country: 'Australia', trek: 'manaslu-circuit', rating: 5, date: 'Oct 2025', title: 'Quiet, remote and beautiful', text: 'Far fewer trekkers than Everest and a real sense of culture. The Larkya La day was long but the team kept our spirits high.' },
+  { id: 5, name: 'Priya S.', country: 'India', trek: 'mustang-region', rating: 4, date: 'May 2026', title: 'Like stepping back in time', text: 'Lo Manthang is extraordinary and the landscapes are unlike anywhere else. Some days were dusty and windy, but the cultural experience was worth it.' },
+  { id: 6, name: 'Lucas M.', country: 'Brazil', trek: 'everest-base-camp', rating: 5, date: 'Mar 2026', title: 'Safe, organised and friendly', text: 'Daily oxygen checks, clear briefings and a team that obviously cares about its guests. I always felt in good hands.' },
+  { id: 7, name: 'Emily W.', country: 'United States', trek: 'annapurna-circuit', rating: 4, date: 'Nov 2025', title: 'Epic landscapes', text: 'The drive on day two was long, but everything after that was stunning. Manang was a lovely place to rest and acclimatize.' },
+  { id: 8, name: 'Kenji A.', country: 'Japan', trek: 'dolpo-region', rating: 5, date: 'Jul 2026', title: 'A world apart', text: 'Phoksundo Lake is unbelievably blue and we hardly met another trekker. Demanding, but our guide made it feel safe.' },
+  { id: 9, name: 'Sofia G.', country: 'Spain', trek: 'langtang-valley', rating: 5, date: 'Nov 2025', title: 'Warm hospitality', text: 'Every teahouse was friendly, the food was great and our guide knew every village. A beautiful, manageable trek.' },
+  { id: 10, name: 'Oliver B.', country: 'Canada', trek: 'manaslu-circuit', rating: 4, date: 'Sep 2025', title: 'Challenging and rewarding', text: 'Long days, but the views are worth it. The team handled permits and logistics smoothly so we could just enjoy walking.' },
+]

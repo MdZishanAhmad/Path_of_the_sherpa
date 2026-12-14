@@ -1,0 +1,289 @@
+// Path of the Sherpa — database schema.
+// SQLite by default. To use PostgreSQL: change provider to "postgresql" and set DATABASE_URL.
+// (JSON-like fields are stored as JSON text so the schema works on every database.)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model AdminUser {
+  id           Int      @id @default(autoincrement())
+  email        String   @unique
+  name         String   @default("Admin")
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+// Key/value store for site-wide settings (site, lists, stats, packing...). `value` is JSON text.
+model Setting {
+  key       String   @id
+  value     String   @default("{}")
+  updatedAt DateTime @updatedAt
+}
+
+// A navigation menu: the header menu or a footer column.
+model Menu {
+  id         Int        @id @default(autoincrement())
+  key        String     @unique
+  title      String
+  location   String     @default("footer") // header | footer
+  autoSource String     @default("")       // "" | "treks"  (automatically lists published treks)
+  order      Int        @default(0)
+  visible    Boolean    @default(true)
+  items      MenuItem[]
+}
+
+model MenuItem {
+  id           Int        @id @default(autoincrement())
+  menuId       Int
+  menu         Menu       @relation(fields: [menuId], references: [id], onDelete: Cascade)
+  parentId     Int?
+  parent       MenuItem?  @relation("MenuTree", fields: [parentId], references: [id], onDelete: Cascade)
+  children     MenuItem[] @relation("MenuTree")
+  label        String
+  url          String     @default("/")
+  description  String     @default("")
+  order        Int        @default(0)
+  visible      Boolean    @default(true)
+  newTab       Boolean    @default(false)
+  autoChildren String     @default("") // "" | "treks"  (dropdown filled with treks)
+}
+
+// Every page of the website. System pages (home, about, treks...) keep their layout but all
+// text, images and sections are edited here. Custom pages use the rich text editor.
+model Page {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique // "home" is served at "/"
+  title          String
+  template       String   @default("default") // home | about | treks | blog | team | reviews | gallery | faq | contact | book | legal | default
+  system         Boolean  @default(false)
+  heroTitle      String   @default("")
+  heroSub        String   @default("")
+  heroImage      String   @default("")
+  content        String   @default("") // rich text (HTML)
+  data           String   @default("{}") // JSON: sections for the template
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+  published      Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model Trek {
+  id            Int      @id @default(autoincrement())
+  slug          String   @unique
+  name          String
+  region        String   @default("")
+  img           String   @default("")
+  tagline       String   @default("")
+  alt           String   @default("") // "5,364 m"
+  maxAltM       Int      @default(0)
+  days          String   @default("") // "12-14 Days"
+  daysNum       Int      @default(0)
+  diff          String   @default("Moderate")
+  price         Int      @default(0)
+  season        String   @default("")
+  groupSize     String   @default("2–12")
+  startEnd      String   @default("Kathmandu")
+  accommodation String   @default("Teahouse")
+  transport     String   @default("")
+  featured      Boolean  @default(false)
+  published     Boolean  @default(true)
+  order         Int      @default(0)
+  overview      String   @default("") // rich text
+  highlights    String   @default("[]") // JSON string[]
+  itinerary     String   @default("[]") // JSON [{day,title,alt,desc}]
+  includes      String   @default("[]") // JSON string[]
+  excludes      String   @default("[]") // JSON string[]
+  faqs          String   @default("[]") // JSON [{q,a}]
+  seoTitle      String   @default("")
+  seoDescription String  @default("")
+  // --- detail page sections ---
+  activity        String @default("Trekking")
+  intro           String @default("")
+  whyChoose       String @default("[]") // JSON [{title,text}]
+  routeMap        String @default("")
+  routeMapNote    String @default("")
+  diffFitness     String @default("")
+  diffWalking     String @default("")
+  diffTerrain     String @default("")
+  diffAltitude    String @default("")
+  difficultyText  String @default("") // rich text
+  bestTime        String @default("") // rich text
+  bestMonths      String @default("[]") // JSON string[] e.g. ["Mar","Apr"]
+  groupPrices     String @default("[]") // JSON [{size,price}]
+  privatePrice    Int    @default(0)
+  costNote        String @default("")
+  accommodationText String @default("") // rich text
+  foodText        String @default("") // rich text
+  transportText   String @default("") // rich text
+  permits         String @default("[]") // JSON [{name,fee,note}]
+  permitsText     String @default("") // rich text
+  packingText     String @default("") // rich text (empty = use the shared packing list)
+  altitudeText    String @default("") // rich text
+  safetyText      String @default("") // rich text
+  gallery         String @default("[]") // JSON [{img,caption}]
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+}
+
+model Region {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  name           String
+  tagline        String   @default("")
+  summary        String   @default("")
+  img            String   @default("")
+  heroImage      String   @default("")
+  maxAlt         String   @default("")
+  daysRange      String   @default("")
+  content        String   @default("") // rich text
+  showOnHome     Boolean  @default(true)
+  published      Boolean  @default(true)
+  order          Int      @default(0)
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+}
+
+model Activity {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  name           String
+  icon           String   @default("Mountain")
+  tagline        String   @default("")
+  summary        String   @default("")
+  img            String   @default("")
+  heroImage      String   @default("")
+  content        String   @default("") // rich text
+  published      Boolean  @default(true)
+  order          Int      @default(0)
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+}
+
+// First-party, cookie-free visit log used by the dashboard analytics.
+model PageView {
+  id        Int      @id @default(autoincrement())
+  path      String
+  referrer  String   @default("")
+  device    String   @default("desktop")
+  visitor   String   @default("")
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
+
+model Post {
+  id             Int      @id @default(autoincrement())
+  slug           String   @unique
+  title          String
+  category       String   @default("Planning")
+  author         String   @default("")
+  img            String   @default("")
+  excerpt        String   @default("")
+  content        String   @default("") // rich text
+  readTime       Int      @default(5)
+  published      Boolean  @default(true)
+  publishedAt    DateTime @default(now())
+  seoTitle       String   @default("")
+  seoDescription String   @default("")
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model TeamMember {
+  id        Int     @id @default(autoincrement())
+  slug      String  @unique
+  name      String
+  role      String  @default("")
+  exp       String  @default("")
+  specialty String  @default("")
+  languages String  @default("[]") // JSON string[]
+  certs     String  @default("[]") // JSON string[]
+  bio       String  @default("")
+  photo     String  @default("")
+  order     Int     @default(0)
+  published Boolean @default(true)
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  name      String
+  country   String   @default("")
+  trekSlug  String   @default("")
+  rating    Int      @default(5)
+  title     String   @default("")
+  text      String   @default("")
+  status    String   @default("pending") // pending | approved | rejected
+  source    String   @default("website") // website | google | tripadvisor
+  featured  Boolean  @default(false)
+  createdAt DateTime @default(now())
+}
+
+model FaqGroup {
+  id    Int   @id @default(autoincrement())
+  name  String
+  order Int   @default(0)
+  faqs  Faq[]
+}
+
+model Faq {
+  id         Int      @id @default(autoincrement())
+  groupId    Int
+  group      FaqGroup @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  question   String
+  answer     String   @default("") // rich text
+  order      Int      @default(0)
+  showOnHome Boolean  @default(false)
+  published  Boolean  @default(true)
+}
+
+model GalleryItem {
+  id        Int     @id @default(autoincrement())
+  img       String
+  caption   String  @default("")
+  tag       String  @default("")
+  order     Int     @default(0)
+  published Boolean @default(true)
+}
+
+model Media {
+  id           Int      @id @default(autoincrement())
+  filename     String   @unique
+  originalName String   @default("")
+  mime         String   @default("")
+  size         Int      @default(0)
+  alt          String   @default("")
+  createdAt    DateTime @default(now())
+}
+
+// Messages from the contact form and trek booking enquiries.
+model Enquiry {
+  id         Int      @id @default(autoincrement())
+  type       String   @default("contact") // contact | booking
+  name       String
+  email      String
+  phone      String   @default("")
+  country    String   @default("")
+  trekSlug   String   @default("")
+  startDate  String   @default("")
+  groupSize  String   @default("")
+  experience String   @default("")
+  subject    String   @default("")
+  message    String   @default("")
+  status     String   @default("new") // new | read | replied | archived
+  notes      String   @default("")
+  createdAt  DateTime @default(now())
+}
+
+model Subscriber {
+  id        Int      @id @default(autoincrement())
+  email     String   @unique
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+}

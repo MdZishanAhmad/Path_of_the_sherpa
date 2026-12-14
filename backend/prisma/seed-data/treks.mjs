@@ -1,0 +1,252 @@
+// Trek content. Facts (altitudes, durations) are drafted from commonly published route
+// information — please have your operations team confirm them before launch.
+export const heroImage = '/images/himalaya-hero.jpg'
+export const aboutImage = '/images/himalaya-guides.jpg'
+
+const commonExcludes = [
+  'International flights and Nepal visa fee',
+  'Travel and medical-evacuation insurance (required)',
+  'Lunch and dinner in Kathmandu / Pokhara',
+  'Personal gear, snacks, bottled drinks, hot showers, battery charging and Wi-Fi on the trail',
+  'Tips for guide and porters',
+  'Costs from weather delays or other events beyond our control',
+]
+const commonIncludes = [
+  'Airport pick-up and drop-off',
+  'Licensed, first-aid-trained English-speaking trekking guide',
+  'Porter support (one porter for every two trekkers)',
+  'Trekking permits and national-park / conservation-area entry fees',
+  'Teahouse lodging on the trail and 3 meals a day while trekking',
+  'Ground transport and domestic flights listed in the itinerary',
+  'First-aid kit and a pulse oximeter for daily altitude checks',
+  'Guide and porter wages, food, lodging and insurance',
+]
+
+export const treks = [
+  {
+    slug: 'everest-base-camp', name: 'Everest Base Camp', region: 'Everest', img: '/images/everest-base-camp.jpg',
+    tagline: 'Walk the classic Sherpa trail to the foot of the world’s highest mountain.',
+    alt: '5,364 m', maxAltM: 5364, days: '12-14 Days', daysNum: 14, diff: 'Challenging', price: 1299,
+    season: 'Mar–May, Sep–Nov', groupSize: '2–12', startEnd: 'Kathmandu', accommodation: 'Teahouse', transport: 'Flight (Lukla) + private vehicle',
+    featured: true,
+    overview: [
+      'The Everest Base Camp trek follows the Dudh Koshi valley deep into the Khumbu, the homeland of the Sherpa people. Suspension bridges hung with prayer flags, monasteries at Tengboche and Pangboche, and bustling Namche Bazaar set the rhythm of each day, while Ama Dablam, Lhotse and Nuptse rise ever closer.',
+      'Two acclimatization days keep the pace gentle, and you finish with the sunrise view from Kala Patthar — the best vantage point for Everest itself. It is a demanding trek, but a well-paced one that rewards steady walkers with a lifetime memory.',
+    ],
+    highlights: ['Scenic flight into Lukla, one of the world’s most dramatic airstrips', 'Namche Bazaar and the heart of Sherpa culture', 'Tengboche Monastery with Ama Dablam views', 'Standing at Everest Base Camp (5,364 m)', 'Sunrise from Kala Patthar (5,545 m)', 'Two built-in acclimatization days'],
+    itinerary: [
+      { day: 1, title: 'Arrive in Kathmandu', alt: '1,400 m', desc: 'Meet your guide at the airport and transfer to your hotel in Thamel. Trip briefing, gear check and a welcome dinner.' },
+      { day: 2, title: 'Fly to Lukla, trek to Phakding', alt: '2,610 m', desc: 'A 35-minute mountain flight to Lukla, then an easy 3–4 hour walk along the Dudh Koshi river to Phakding.' },
+      { day: 3, title: 'Trek to Namche Bazaar', alt: '3,440 m', desc: 'Cross several suspension bridges, enter Sagarmatha National Park and climb steadily to the Sherpa capital. First glimpse of Everest on a clear day.' },
+      { day: 4, title: 'Acclimatization day in Namche', alt: '3,440 m', desc: 'Hike to the Everest View Hotel or Khumjung village, visit the market and museum, then return to sleep low.' },
+      { day: 5, title: 'Trek to Tengboche', alt: '3,860 m', desc: 'Descend to Phunki Tenga then climb through rhododendron forest to Tengboche Monastery beneath Ama Dablam.' },
+      { day: 6, title: 'Trek to Dingboche', alt: '4,410 m', desc: 'Leave the forest behind and follow the Imja valley into the high, open landscape above the treeline.' },
+      { day: 7, title: 'Acclimatization day in Dingboche', alt: '4,410 m', desc: 'Hike up Nangkartshang ridge for wide views of Makalu and Lhotse, then rest.' },
+      { day: 8, title: 'Trek to Lobuche', alt: '4,910 m', desc: 'Pass the memorial cairns at Thukla Pass and walk alongside the Khumbu Glacier moraine.' },
+      { day: 9, title: 'Gorak Shep and Everest Base Camp', alt: '5,364 m', desc: 'Trek to Gorak Shep, drop your bags, then continue to Everest Base Camp and return for the night.' },
+      { day: 10, title: 'Kala Patthar sunrise, descend to Pheriche', alt: '5,545 m', desc: 'An early start for Kala Patthar and the best views of Everest, then descend to Pheriche.' },
+      { day: 11, title: 'Trek to Namche Bazaar', alt: '3,440 m', desc: 'A long but easy day as the air thickens and the valley turns green again.' },
+      { day: 12, title: 'Trek to Lukla', alt: '2,860 m', desc: 'Final day on the trail. Celebrate with your crew and porters over dinner.' },
+      { day: 13, title: 'Fly to Kathmandu', alt: '1,400 m', desc: 'Morning flight back to Kathmandu. Free afternoon for souvenir shopping and a farewell dinner.' },
+      { day: 14, title: 'Departure', alt: '1,400 m', desc: 'Airport transfer for your onward flight, or extend your stay with a Kathmandu or Chitwan add-on.' },
+    ],
+    includes: commonIncludes, excludes: commonExcludes,
+    faqs: [
+      ['Is Everest Base Camp very difficult?', 'It is a challenging trek because of altitude and daily distances rather than technical climbing. Good general fitness and some hill-walking practice are recommended.'],
+      ['What if the Lukla flight is delayed?', 'Weather can delay flights. We keep spare days in our planning and can discuss options such as a helicopter transfer at your own cost.'],
+      ['How cold does it get?', 'Nights at Lobuche and Gorak Shep are often well below freezing. Bring a warm down jacket and a 4-season sleeping bag (we can help you hire one in Kathmandu).'],
+    ],
+  },
+  {
+    slug: 'annapurna-circuit', name: 'Annapurna Circuit', region: 'Annapurna', img: '/images/annapurna-circuit.jpg',
+    tagline: 'A grand journey from subtropical valleys over Thorong La pass to the Kali Gandaki.',
+    alt: '5,416 m', maxAltM: 5416, days: '14-20 Days', daysNum: 14, diff: 'Challenging', price: 1199,
+    season: 'Mar–May, Oct–Nov', groupSize: '2–12', startEnd: 'Kathmandu', accommodation: 'Teahouse', transport: 'Private vehicle + short flight',
+    featured: false,
+    overview: [
+      'The Annapurna Circuit is one of the great long-distance treks, wrapping around the Annapurna massif through an extraordinary range of landscapes — terraced farmland, pine and rhododendron forest, high desert and Buddhist villages in the rain shadow of the Himalaya.',
+      'The route climbs steadily to Manang, builds acclimatization over several days, and crosses the 5,416 m Thorong La pass before dropping to the sacred pilgrimage site of Muktinath and the deep Kali Gandaki gorge.',
+    ],
+    highlights: ['Crossing Thorong La (5,416 m), one of the world’s highest trekking passes', 'Manang valley and Gangapurna glacier lake', 'Muktinath, a temple sacred to Hindus and Buddhists', 'The Kali Gandaki, the deepest gorge on Earth', 'Constant change of culture, climate and scenery', 'Optional shorter versions available'],
+    itinerary: [
+      { day: 1, title: 'Arrive in Kathmandu', alt: '1,400 m', desc: 'Airport pick-up, hotel transfer and trek briefing.' },
+      { day: 2, title: 'Drive to Syange', alt: '1,100 m', desc: 'A scenic full-day drive via Besisahar into the Marsyangdi valley.' },
+      { day: 3, title: 'Trek to Dharapani', alt: '1,960 m', desc: 'Walk through Jagat and Tal, entering the Manang district and the Annapurna Conservation Area.' },
+      { day: 4, title: 'Trek to Chame', alt: '2,710 m', desc: 'Pine forests and the first views of Annapurna II as you reach the district headquarters.' },
+      { day: 5, title: 'Trek to Upper Pisang', alt: '3,300 m', desc: 'The valley opens up with the dramatic Paungda Danda rock face above.' },
+      { day: 6, title: 'Trek to Manang via Ghyaru', alt: '3,540 m', desc: 'Take the high route through Ghyaru and Ngawal for sweeping Annapurna views.' },
+      { day: 7, title: 'Acclimatization day in Manang', alt: '3,540 m', desc: 'Visit Gangapurna lake or hike toward Ice Lake. Rest, hydrate and attend the daily altitude talk.' },
+      { day: 8, title: 'Trek to Yak Kharka', alt: '4,018 m', desc: 'A short climb to a quiet yak pasture, keeping the day gentle for acclimatization.' },
+      { day: 9, title: 'Trek to Thorong Phedi', alt: '4,450 m', desc: 'Short walk to the base of the pass. Early dinner and bed.' },
+      { day: 10, title: 'Cross Thorong La to Muktinath', alt: '5,416 m', desc: 'Pre-dawn start for the high point of the trek, then a long descent to Muktinath.' },
+      { day: 11, title: 'Trek or drive to Jomsom', alt: '2,720 m', desc: 'Follow the windswept Kali Gandaki valley through Kagbeni to Jomsom.' },
+      { day: 12, title: 'Fly to Pokhara', alt: '820 m', desc: 'Short flight past Dhaulagiri and Annapurna to the lakeside city of Pokhara.' },
+      { day: 13, title: 'Return to Kathmandu', alt: '1,400 m', desc: 'Drive or fly back to Kathmandu. Farewell dinner.' },
+      { day: 14, title: 'Departure', alt: '1,400 m', desc: 'Airport transfer for your flight home.' },
+    ],
+    includes: commonIncludes, excludes: commonExcludes,
+    faqs: [
+      ['Is the Thorong La crossing dangerous?', 'It is a long, cold day at altitude. Starting early, climbing slowly and following your guide’s advice makes it safe and manageable for fit trekkers.'],
+      ['Can I do a shorter Annapurna trek?', 'Yes — road building has shortened the classic route. We can design a shorter version or combine it with the Annapurna Base Camp or Poon Hill treks.'],
+    ],
+  },
+  {
+    slug: 'langtang-valley', name: 'Langtang Valley', region: 'Langtang', img: '/images/langtang-valley.jpg',
+    tagline: 'Glacier valleys, yak pastures and Tamang culture, just north of Kathmandu.',
+    alt: '3,430 m', maxAltM: 4773, days: '7-10 Days', daysNum: 9, diff: 'Moderate', price: 799,
+    season: 'Mar–May, Sep–Nov', groupSize: '2–12', startEnd: 'Kathmandu', accommodation: 'Teahouse', transport: 'Private vehicle',
+    featured: false,
+    overview: [
+      'Langtang is the closest high-mountain trek to Kathmandu and one of the most rewarding for the time it takes. The trail climbs through rhododendron and bamboo forest into a wide glacial valley framed by Langtang Lirung (7,227 m).',
+      'The valley is home to Tamang communities, welcoming teahouses and the cheese-making village of Kyanjin Gompa. It is a great choice for first-time Himalayan trekkers or anyone short on time.',
+    ],
+    highlights: ['Short drive from Kathmandu — no flights needed', 'Tamang villages, prayer walls and yak cheese', 'Kyanjin Gompa and its monastery', 'Optional climb to Kyanjin Ri (4,773 m) or Tserko Ri', 'Lush forests with a chance to spot red pandas and Himalayan monals'],
+    itinerary: [
+      { day: 1, title: 'Arrive in Kathmandu', alt: '1,400 m', desc: 'Airport pick-up and trek briefing.' },
+      { day: 2, title: 'Drive to Syabrubesi', alt: '1,550 m', desc: 'A 7–8 hour scenic drive into the Langtang foothills.' },
+      { day: 3, title: 'Trek to Lama Hotel', alt: '2,470 m', desc: 'Follow the Langtang Khola through dense forest, crossing suspension bridges.' },
+      { day: 4, title: 'Trek to Langtang Village', alt: '3,430 m', desc: 'The valley opens up with views of Langtang Lirung and surrounding peaks.' },
+      { day: 5, title: 'Trek to Kyanjin Gompa', alt: '3,870 m', desc: 'A short day to the highest settlement, with time to visit the cheese factory and monastery.' },
+      { day: 6, title: 'Kyanjin Ri or Tserko Ri excursion', alt: '4,773 m', desc: 'A pre-dawn climb for panoramic views, then rest in the afternoon. This also serves as an acclimatization day.' },
+      { day: 7, title: 'Trek down to Lama Hotel', alt: '2,470 m', desc: 'A long downhill day retracing your path through the valley.' },
+      { day: 8, title: 'Trek to Syabrubesi', alt: '1,550 m', desc: 'Final day of walking. Celebrate with your trekking crew.' },
+      { day: 9, title: 'Drive to Kathmandu', alt: '1,400 m', desc: 'Return drive and farewell dinner. Departure the following day.' },
+    ],
+    includes: commonIncludes, excludes: commonExcludes,
+    faqs: [
+      ['Is Langtang good for beginners?', 'Yes, with reasonable fitness. The trail is steady and well supplied with teahouses, and the highest sleeping altitude is under 4,000 m.'],
+      ['Is the area safe after the 2015 earthquake?', 'Langtang has been rebuilt and welcomes trekkers again; local communities rely on tourism. Ask us for current trail conditions when you enquire.'],
+    ],
+  },
+  {
+    slug: 'manaslu-circuit', name: 'Manaslu Circuit', region: 'Manaslu', img: '/images/manaslu-circuit.jpg',
+    tagline: 'A remote, restricted-area circuit beneath the world’s eighth-highest mountain.',
+    alt: '5,160 m', maxAltM: 5160, days: '14-18 Days', daysNum: 16, diff: 'Challenging', price: 1499,
+    season: 'Mar–May, Sep–Nov', groupSize: '2–10', startEnd: 'Kathmandu', accommodation: 'Teahouse', transport: 'Private vehicle',
+    featured: false,
+    overview: [
+      'The Manaslu Circuit is a quieter alternative to Everest and Annapurna, winding through the Budhi Gandaki gorge into Tibetan-influenced villages beneath Manaslu (8,163 m). Because it is a restricted area, trekkers need special permits and must travel with a licensed guide.',
+      'The route climbs gradually through terraced fields, forests and high pastures to the Larkya La pass (5,160 m) before descending to Annapurna’s eastern flank. It is long and demanding, but rich in culture and solitude.',
+    ],
+    highlights: ['Fewer trekkers and a more traditional feel', 'Tibetan-style villages, monasteries and mani walls', 'Samagaon and the Pungyen Gompa excursion', 'Crossing Larkya La (5,160 m)', 'Spectacular views of Manaslu, Himlung and Cho Oyu ranges'],
+    itinerary: [
+      { day: 1, title: 'Arrive in Kathmandu', alt: '1,400 m', desc: 'Airport pick-up, permit paperwork and trek briefing.' },
+      { day: 2, title: 'Drive to Soti Khola', alt: '700 m', desc: 'A long scenic drive to the start of the trail.' },
+      { day: 3, title: 'Trek to Machha Khola', alt: '890 m', desc: 'Follow the Budhi Gandaki river through subtropical forest.' },
+      { day: 4, title: 'Trek to Jagat', alt: '1,340 m', desc: 'Pass hot springs at Tatopani and cross suspension bridges.' },
+      { day: 5, title: 'Trek to Deng', alt: '1,860 m', desc: 'The gorge narrows and the trail enters the restricted area.' },
+      { day: 6, title: 'Trek to Namrung', alt: '2,630 m', desc: 'Forests give way to Tibetan-influenced villages.' },
+      { day: 7, title: 'Trek to Lho', alt: '3,180 m', desc: 'First close views of Manaslu from the valley.' },
+      { day: 8, title: 'Trek to Samagaon', alt: '3,530 m', desc: 'Walk beside mani walls and prayer flags into the largest village in the upper valley.' },
+      { day: 9, title: 'Acclimatization day at Samagaon', alt: '3,530 m', desc: 'Day hike to Pungyen Gompa or Manaslu Base Camp.' },
+      { day: 10, title: 'Trek to Samdo', alt: '3,860 m', desc: 'A short day to the border-region village, keeping acclimatization gentle.' },
+      { day: 11, title: 'Trek to Dharamsala (Larkya Phedi)', alt: '4,460 m', desc: 'Short climb to the base of the pass.' },
+      { day: 12, title: 'Cross Larkya La to Bimthang', alt: '5,160 m', desc: 'A long day crossing the pass, with panoramic mountain views, then descend to Bimthang.' },
+      { day: 13, title: 'Trek to Tilije', alt: '2,300 m', desc: 'Descend through rhododendron forest and apple orchards.' },
+      { day: 14, title: 'Trek to Dharapani', alt: '1,960 m', desc: 'Join the Annapurna Circuit trail and reach the road.' },
+      { day: 15, title: 'Drive to Kathmandu', alt: '1,400 m', desc: 'A full day of driving back to the capital.' },
+      { day: 16, title: 'Departure', alt: '1,400 m', desc: 'Airport transfer for your flight home.' },
+    ],
+    includes: [...commonIncludes, 'Manaslu restricted-area, MCAP and ACAP permits'], excludes: commonExcludes,
+    faqs: [
+      ['Can I trek Manaslu solo?', 'No. Restricted-area rules require trekkers to go with a licensed guide and a minimum group size, which we handle for you.'],
+      ['How fit do I need to be?', 'Manaslu is long and has some steep climbs. Prior multi-day trekking experience and good fitness are strongly recommended.'],
+    ],
+  },
+  {
+    slug: 'dolpo-region', name: 'Dolpo Region', region: 'Dolpo', img: '/images/dolpo-region.jpg',
+    tagline: 'A remote trans-Himalayan landscape of turquoise lakes and ancient Bon culture.',
+    alt: '4,460 m', maxAltM: 4460, days: '16-20 Days', daysNum: 18, diff: 'Strenuous', price: 1899,
+    season: 'May–Sep', groupSize: '2–8', startEnd: 'Kathmandu', accommodation: 'Teahouse + camping', transport: 'Flights (Nepalgunj, Juphal) + trek',
+    featured: false,
+    overview: [
+      'Dolpo lies behind the Dhaulagiri range, a high, dry and sparsely populated region that has preserved Tibetan Buddhist and Bon traditions for centuries. Its turquoise Phoksundo Lake, wind-carved cliffs and isolated gompas feel like a different world.',
+      'This is our most remote and demanding trek, with long days, basic facilities and some camping. It is ideal for experienced trekkers who want solitude and a deep cultural experience. Many areas need special permits and early planning.',
+    ],
+    highlights: ['Shey Phoksundo, Nepal’s deepest lake', 'Ancient Bon and Buddhist monasteries', 'Remote villages seen by very few visitors', 'Monsoon-shadow trekking in summer', 'Dramatic desert-like landscapes and dramatic skies'],
+    itinerary: [
+      { day: 1, title: 'Arrive in Kathmandu', alt: '1,400 m', desc: 'Airport pick-up, permit check and briefing.' },
+      { day: 2, title: 'Fly to Nepalgunj', alt: '150 m', desc: 'Morning flight to the lowlands and overnight stay.' },
+      { day: 3, title: 'Fly to Juphal, trek to Dunai', alt: '2,140 m', desc: 'A short mountain flight to Juphal, then an easy walk to the district headquarters.' },
+      { day: 4, title: 'Trek to Chhepka', alt: '2,838 m', desc: 'Enter Shey Phoksundo National Park through forests and gorges.' },
+      { day: 5, title: 'Trek to Phoksundo Lake', alt: '3,611 m', desc: 'Pass the Phoksundo waterfall and arrive at the turquoise lake.' },
+      { day: 6, title: 'Rest day at Phoksundo', alt: '3,611 m', desc: 'Explore Ringmo village and the nearby Bon monastery.' },
+      { day: 7, title: 'Continue into remote Dolpo', alt: '≈ 4,000 m', desc: 'Follow remote trails away from the lake into the high country.' },
+      { day: 8, title: 'High passes and Shey Gompa region', alt: '≈ 4,460 m', desc: 'The high point of the route, with long days on open mountain trails. Exact route depends on conditions and permits.' },
+      { day: 9, title: 'Return toward Phoksundo', alt: '3,611 m', desc: 'Retrace or loop back through the high valleys.' },
+      { day: 10, title: 'Trek to Chhepka and Dunai', alt: '2,140 m', desc: 'A long downhill trek to the district centre.' },
+      { day: 11, title: 'Fly Juphal to Nepalgunj to Kathmandu', alt: '1,400 m', desc: 'Return flights with a buffer for weather delays. Departure the next day.' },
+    ],
+    includes: [...commonIncludes, 'Special / restricted-area permits (where required)', 'Camping equipment and kitchen crew (where needed)'], excludes: commonExcludes,
+    faqs: [
+      ['Why is the itinerary shown shorter than 16–20 days?', 'Dolpo routes vary a lot — a Phoksundo-only trek is shorter, while Upper Dolpo is a long expedition. Tell us your dates and we will design the right version.'],
+      ['Is Dolpo trekkable in the monsoon?', 'Yes. Because Dolpo sits in the rain shadow, summer can be a good time, though flights to Juphal can still be delayed.'],
+    ],
+  },
+  {
+    slug: 'mustang-region', name: 'Mustang Region', region: 'Mustang', img: '/images/mustang-region.jpg',
+    tagline: 'Explore the walled city of Lo Manthang and the forbidden kingdom of Upper Mustang.',
+    alt: '3,800 m', maxAltM: 3840, days: '12-15 Days', daysNum: 15, diff: 'Moderate', price: 1399,
+    season: 'Mar–Nov', groupSize: '2–10', startEnd: 'Kathmandu', accommodation: 'Teahouse', transport: 'Flights (Pokhara, Jomsom) + private vehicle',
+    featured: false,
+    overview: [
+      'Upper Mustang opened to foreigners only in 1992 and still feels like another world. Red cliffs, eroded canyons, whitewashed monasteries and the medieval walled city of Lo Manthang make up one of the Himalaya’s most distinctive cultural treks.',
+      'The trek sits in the rain shadow of the Annapurna and Dhaulagiri ranges, so it can be done in many months of the year and altitude is moderate. A special restricted-area permit is required, which we arrange.',
+    ],
+    highlights: ['Walled city of Lo Manthang and its royal palace', 'Ancient cave monasteries and Tibetan Buddhist culture', 'Dramatic desert canyons in red, orange and gold', 'Views of Dhaulagiri and Nilgiri', 'Lower altitude than many Himalayan treks'],
+    itinerary: [
+      { day: 1, title: 'Arrive in Kathmandu', alt: '1,400 m', desc: 'Airport pick-up and briefing.' },
+      { day: 2, title: 'Fly to Pokhara', alt: '820 m', desc: 'A short flight or scenic drive to the lakeside city.' },
+      { day: 3, title: 'Fly to Jomsom, trek to Kagbeni', alt: '2,810 m', desc: 'Fly through the Kali Gandaki gorge and walk to the gateway of Upper Mustang.' },
+      { day: 4, title: 'Trek to Chele', alt: '3,050 m', desc: 'Enter the restricted area and follow canyon trails.' },
+      { day: 5, title: 'Trek to Ghami', alt: '3,520 m', desc: 'Cross high passes with views of the valley and long mani walls.' },
+      { day: 6, title: 'Trek to Tsarang', alt: '3,560 m', desc: 'Visit the old fortress-like monastery of Tsarang.' },
+      { day: 7, title: 'Trek to Lo Manthang', alt: '3,840 m', desc: 'Arrive at the walled capital of the former Kingdom of Lo.' },
+      { day: 8, title: 'Explore Lo Manthang', alt: '3,840 m', desc: 'Visit monasteries, the royal palace and nearby villages.' },
+      { day: 9, title: 'Excursion to Chhoser or Namgyal', alt: '3,950 m', desc: 'Visit ancient cave monasteries and landscapes outside the city.' },
+      { day: 10, title: 'Trek to Ghami (alternate route)', alt: '3,520 m', desc: 'Return via a different trail through Drakmar.' },
+      { day: 11, title: 'Trek to Chhusang', alt: '2,980 m', desc: 'Continue down the valley toward Kagbeni.' },
+      { day: 12, title: 'Trek to Jomsom', alt: '2,720 m', desc: 'Walk through Kagbeni and Jomsom.' },
+      { day: 13, title: 'Fly to Pokhara', alt: '820 m', desc: 'Morning flight, afternoon free in Pokhara.' },
+      { day: 14, title: 'Return to Kathmandu', alt: '1,400 m', desc: 'Drive or fly back. Farewell dinner.' },
+      { day: 15, title: 'Departure', alt: '1,400 m', desc: 'Airport transfer.' },
+    ],
+    includes: [...commonIncludes, 'Upper Mustang restricted-area permit'], excludes: commonExcludes,
+    faqs: [
+      ['Do I need a special permit?', 'Yes. Upper Mustang is a restricted area and requires a special permit and a licensed guide. We handle all the paperwork.'],
+      ['Is Mustang a good option in the monsoon?', 'Yes — it lies in the rain shadow, so it is drier than most of Nepal in summer.'],
+    ],
+  },
+]
+
+export const regionList = ['Everest', 'Annapurna', 'Langtang', 'Manaslu', 'Dolpo', 'Mustang']
+export const getTrek = (slug) => treks.find((t) => t.slug === slug)
+export const popularRegions = [
+  { name: 'Everest Region', trekSlug: 'everest-base-camp', featuredTrek: 'Everest Base Camp', description: 'Follow classic Sherpa trails beneath the world’s highest peaks.', img: '/images/everest-base-camp.jpg' },
+  { name: 'Annapurna Region', trekSlug: 'annapurna-circuit', featuredTrek: 'Annapurna Circuit', description: 'From forested valleys to high mountain passes, discover the Annapurna range.', img: '/images/annapurna-circuit.jpg' },
+  { name: 'Langtang Region', trekSlug: 'langtang-valley', featuredTrek: 'Langtang Valley', description: 'Glacier valleys, alpine scenery and Tamang culture north of Kathmandu.', img: '/images/langtang-valley.jpg' },
+  { name: 'Manaslu Region', trekSlug: 'manaslu-circuit', featuredTrek: 'Manaslu Circuit', description: 'Journey through mountain villages beneath the world’s eighth-highest peak.', img: '/images/manaslu-circuit.jpg' },
+]
+export const packingList = [
+  { title: 'Clothing', items: ['Waterproof shell jacket and trousers', 'Down jacket (-10°C or warmer rated)', 'Base layers (merino or synthetic)', 'Fleece or insulating mid layer', 'Trekking trousers and shorts', 'Warm hat, sun hat and gloves', 'Quick-dry t-shirts and thermal socks'] },
+  { title: 'Equipment', items: ['Broken-in waterproof hiking boots', 'Sleeping bag (−10°C comfort; can be hired)', '30–35 L daypack with rain cover', 'Trekking poles', 'Headlamp with spare batteries', 'Water bottles or hydration bladder (2–3 L)', 'Sunglasses (UV category 4) and sunscreen'] },
+  { title: 'Health & extras', items: ['Personal medication and basic first-aid kit', 'Water purification tablets or filter', 'Lip balm with SPF and moisturiser', 'Power bank and plug adapter', 'Cash in Nepali rupees for the trail', 'Photocopies of passport and insurance', 'Travel insurance covering high-altitude evacuation'] },
+]
+export const galleryTabs = ['All', 'Everest', 'Annapurna', 'Langtang', 'Manaslu', 'Dolpo', 'Mustang', 'People']
+export const gallery = [
+  { id: 1, tag: 'Everest', img: '/images/everest-base-camp.jpg', caption: 'On the trail to Everest Base Camp' },
+  { id: 2, tag: 'Annapurna', img: '/images/annapurna-circuit.jpg', caption: 'The Modi river valley, Annapurna region' },
+  { id: 3, tag: 'Langtang', img: '/images/langtang-valley.jpg', caption: 'Langtang valley landscape' },
+  { id: 4, tag: 'Manaslu', img: '/images/manaslu-circuit.jpg', caption: 'Manaslu Circuit trail' },
+  { id: 5, tag: 'Dolpo', img: '/images/dolpo-region.jpg', caption: 'Mountain range, Dolpa district' },
+  { id: 6, tag: 'Mustang', img: '/images/mustang-region.jpg', caption: 'Wide-open Mustang landscape' },
+  { id: 7, tag: 'People', img: '/images/himalaya-guides.jpg', caption: 'Trekkers and guides on the high trail' },
+  { id: 8, tag: 'Everest', img: '/images/himalaya-hero.jpg', caption: 'Clouds over the Khumbu peaks' },
+]
+// Company claims shown on the site. Update with your real numbers.
+export const stats = [
+  { n: 100, suffix: '+', label: 'Happy trekkers' },
+  { n: 10, suffix: '+', label: 'Himalayan routes' },
+  { n: 4.9, suffix: '', label: 'Guest rating', decimals: 1 },
+  { n: 100, suffix: '%', label: 'Local guides' },
+]
