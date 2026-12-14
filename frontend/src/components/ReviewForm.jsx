@@ -29,7 +29,7 @@ export default function ReviewForm({ treks, trek = '', title = 'Share your exper
       </div>
       <label>Review title<input name="title" required maxLength={80} placeholder="Sum it up in a few words" /></label>
       <label>Your review<textarea name="text" required rows="4" maxLength={900} placeholder="What did you love? Any tips for other trekkers?" /></label>
-      <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input name="_hp_field" className="hp" tabIndex={-1} autoComplete="new-password" aria-hidden="true" />
       <button className="btn btn-blue" disabled={sending}>{sending ? 'Sending…' : 'Submit review'}</button>
       {done && <p className="form-note" role="status">{success || 'Thank you! Your review has been sent and will appear once our team has approved it.'}</p>}
       {error && <p className="form-note error" role="alert">{error}</p>}

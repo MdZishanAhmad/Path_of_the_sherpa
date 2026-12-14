@@ -2,6 +2,7 @@
 /* eslint-disable @next/next/no-img-element */
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
+import { useSearchParams } from 'next/navigation'
 import { ArrowDown, ArrowUp, Download, ExternalLink, Pencil, Plus, Search, Star, Trash2, RotateCcw } from 'lucide-react'
 import { api, frontUrl, useToast } from './client'
 import { ADMIN } from './config'
@@ -11,15 +12,22 @@ const fmtDate = (v) => (v ? new Date(v).toLocaleDateString('en-GB', { day: 'nume
 export default function ResourceList({ name }) {
   const cfg = ADMIN[name]
   const toast = useToast()
+  const sp = useSearchParams()
+  const spType = sp.get('type') || ''
   const [rows, setRows] = useState([])
   const [total, setTotal] = useState(0)
   const [page, setPage] = useState(1)
   const [q, setQ] = useState('')
-  const [filters, setFilters] = useState({})
+  const [filters, setFilters] = useState(() => (spType ? { type: spType } : {}))
   const [opts, setOpts] = useState({})
   const [loading, setLoading] = useState(true)
   const pageSize = 20
   const filtering = !!q || Object.values(filters).some(Boolean)
+
+  useEffect(() => {
+    setFilters(spType ? { type: spType } : {})
+    setPage(1)
+  }, [spType])
 
   // Dropdown values for "option" columns and filters (e.g. trek names, FAQ groups).
   useEffect(() => {

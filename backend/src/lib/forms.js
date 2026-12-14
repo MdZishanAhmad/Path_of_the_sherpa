@@ -7,9 +7,10 @@ export const clip = (v, n = 200) => String(v ?? '').trim().slice(0, n)
 
 // Shared checks for public forms: JSON body, honeypot field and a per-IP rate limit.
 export async function readForm(req, bucket, { limit = 6, windowMs = 60 * 60 * 1000 } = {}) {
-  if (!rateLimit(`${bucket}:${clientIp(req)}`, { limit, windowMs })) return { error: bad('Too many requests — please try again later.', 429) }
+  const max = process.env.NODE_ENV !== 'production' ? Math.max(limit, 50) : limit
+  if (!rateLimit(`${bucket}:${clientIp(req)}`, { limit: max, windowMs })) return { error: bad('Too many requests — please try again later.', 429) }
   const body = await req.json().catch(() => null)
   if (!body || typeof body !== 'object') return { error: bad('Invalid request.') }
-  if (body.website) return { spam: true } // honeypot: pretend success, store nothing
+  if (clip(body._hp_field)) return { spam: true } // honeypot: pretend success, store nothing
   return { body }
 }

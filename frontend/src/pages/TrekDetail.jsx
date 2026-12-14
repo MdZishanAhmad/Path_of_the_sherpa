@@ -52,6 +52,8 @@ export default function TrekDetail() {
 
       const own = (mine, shared) => (hasText(mine) ? mine : shared)
       const book = `/book?trek=${t.slug}`
+      const waMsg = encodeURIComponent(`Hi! I would like to book the ${t.name} trek (${t.days}, from ${money(t.price)}). Please share availability and details.`)
+      const waBookUrl = site.whatsappUrl ? `${site.whatsappUrl}${site.whatsappUrl.includes('?') ? '&' : '?'}text=${waMsg}` : ''
       const alts = itinerary.filter((i) => parseInt(String(i.alt).replace(/\D/g, ''), 10))
       const photos = [...trekGallery.map((g) => ({ img: g.img, caption: g.caption })), ...(trekGallery.length ? [] : regionGallery.map((g) => ({ img: g.img, caption: g.caption })))]
       const month = (m) => bestMonths.some((x) => String(x).slice(0, 3).toLowerCase() === m.toLowerCase())
@@ -195,11 +197,12 @@ export default function TrekDetail() {
                 <div className="book-body">
                   <small>From</small><strong>{money(t.price)}</strong><small>per person · {t.days}</small>
                   <Link to={book} className="btn btn-gold block">Book this trek <ArrowRight size={14} /></Link>
+                  {waBookUrl && <a href={waBookUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp block"><MessageCircle size={15} /> Book with WhatsApp</a>}
                   <Link to="/contact" className="btn btn-outline block">Ask a question</Link>
                   <ul className="book-list">{(d.bookPerks || []).map((p) => <li key={p}><Check size={14} /> {p}</li>)}</ul>
                   <div className="book-contact">
                     <a href={site.phoneHref}><Phone size={15} /> {site.contact.phone}</a>
-                    <a href={site.whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>
+                    {waBookUrl && <a href={waBookUrl} target="_blank" rel="noreferrer"><MessageCircle size={15} /> WhatsApp</a>}
                     <a href={`mailto:${site.contact.email}`}><Mail size={15} /> Email us</a>
                   </div>
                 </div>
@@ -213,7 +216,13 @@ export default function TrekDetail() {
               <div className="trek-grid">{similar.map((s) => <TrekCard key={s.slug} t={s} />)}</div>
             </div>
           </section>
-          <div className="mobile-book"><div><small>From</small><b>{money(t.price)}</b></div><Link to={book} className="btn btn-gold">Book this trek</Link></div>
+          <div className="mobile-book">
+            <div><small>From</small><b>{money(t.price)}</b></div>
+            <div className="mobile-book-actions">
+              {waBookUrl && <a href={waBookUrl} target="_blank" rel="noreferrer" className="btn btn-whatsapp" aria-label="Book with WhatsApp"><MessageCircle size={16} /></a>}
+              <Link to={book} className="btn btn-gold">Book this trek</Link>
+            </div>
+          </div>
         </>
       )
     }}</Async>

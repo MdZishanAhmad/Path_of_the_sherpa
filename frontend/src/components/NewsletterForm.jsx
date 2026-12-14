@@ -8,14 +8,14 @@ export default function NewsletterForm({ variant = 'footer', title, text, button
     e.preventDefault()
     const form = e.currentTarget
     const d = Object.fromEntries(new FormData(form))
-    if (await send({ email: d.email, website: d.website })) form.reset()
+    if (await send({ email: d.email, _hp_field: d._hp_field })) form.reset()
   }
   const id = `nl-${variant}`
   const field = (
     <>
       <label htmlFor={id} className="sr">Email address</label>
       <input id={id} name="email" type="email" required placeholder="Your email address" autoComplete="email" />
-      <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+      <input name="_hp_field" className="hp" tabIndex={-1} autoComplete="new-password" aria-hidden="true" />
       <button className={`btn ${variant === 'box' ? 'btn-blue' : 'btn-gold'}`} disabled={sending}>{sending ? 'Sending…' : button} <Send size={14} /></button>
       {done && <p className="form-note" role="status">{success}</p>}
       {error && <p className="form-note error" role="alert">{error}</p>}

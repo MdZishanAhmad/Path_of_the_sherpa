@@ -80,6 +80,7 @@ export default function Navbar() {
   const [drawer, setDrawer] = useState(false)
   const [mob, setMob] = useState({})
   const [scrolled, setScrolled] = useState(false)
+  const timer = useRef(null)
   const ref = useRef(null)
   const { contact, topbar, headerCta, logo, name } = site
 
@@ -95,6 +96,8 @@ export default function Navbar() {
   }, [])
   useEffect(() => { document.body.style.overflow = drawer ? 'hidden' : '' }, [drawer])
 
+  const enter = (id) => (e) => { if (e.pointerType === 'mouse') { clearTimeout(timer.current); setOpenId(id) } }
+  const leave = (e) => { if (e.pointerType === 'mouse') { clearTimeout(timer.current); timer.current = setTimeout(() => setOpenId(null), 160) } }
   const tog = (k) => setMob((m) => ({ ...m, [k]: !m[k] }))
   const solid = pathname !== '/'
 
@@ -118,7 +121,7 @@ export default function Navbar() {
             if (!hasPanel(it)) return <SmartLink key={it.id} to={it.url} newTab={it.newTab} className={`nv-link ${active}`}>{it.label}</SmartLink>
             const show = openId === it.id
             return (
-              <div key={it.id} className={`nv-item ${it.mega ? 'is-mega' : 'is-simple'} ${show ? 'show' : ''}`}>
+              <div key={it.id} className={`nv-item ${it.mega ? 'is-mega' : 'is-simple'} ${show ? 'show' : ''}`} onPointerEnter={enter(it.id)} onPointerLeave={leave}>
                 <button type="button" className={`nv-link ${active}`} aria-expanded={show} aria-haspopup="true" onClick={() => setOpenId(show ? null : it.id)}>{it.label} <ChevronDown size={14} /></button>
                 <div className="nv-panel">{it.mega ? <Mega it={it} go={close} /> : <Simple it={it} go={close} />}</div>
               </div>

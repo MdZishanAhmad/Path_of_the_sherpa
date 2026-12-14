@@ -33,7 +33,7 @@ export function Contact() {
               <div className="fgrid"><label>Your name<input name="name" required autoComplete="name" /></label><label>Your email<input name="email" type="email" required autoComplete="email" /></label></div>
               <label>Subject<input name="subject" placeholder="e.g. Everest Base Camp in April" /></label>
               <label>Message<textarea name="message" required rows="5" /></label>
-              <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <input name="_hp_field" className="hp" tabIndex={-1} autoComplete="new-password" aria-hidden="true" />
               <button className="btn btn-blue" disabled={sending}>{sending ? 'Sending…' : f.button}</button>
               {done && <p className="form-note" role="status">{f.success}</p>}{error && <p className="form-note error" role="alert">{error}</p>}
             </form>
@@ -72,7 +72,7 @@ export function Book() {
               </div>
               <label>Trekking experience<select name="exp" defaultValue={levels[1] || levels[0]}>{levels.map((l) => <option key={l}>{l}</option>)}</select></label>
               <label>Anything else we should know?<textarea name="message" rows="4" placeholder="Interests, fitness, flexibility on dates, questions…" /></label>
-              <input name="website" className="hp" tabIndex={-1} autoComplete="off" aria-hidden="true" />
+              <input name="_hp_field" className="hp" tabIndex={-1} autoComplete="new-password" aria-hidden="true" />
               <button className="btn btn-gold btn-lg" disabled={sending}>{sending ? 'Sending…' : d.form.button}</button>
               {done && <p className="form-note" role="status">{d.form.success}</p>}{error && <p className="form-note error" role="alert">{error}</p>}
             </form>

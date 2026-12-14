@@ -1,6 +1,6 @@
 'use client'
 import Link from 'next/link'
-import { usePathname, useRouter } from 'next/navigation'
+import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import {
   BookOpen, Compass, MapPinned, Footprints, ExternalLink, FileText, HelpCircle, Image as ImageIcon, Inbox, LayoutDashboard, ListTree, LogOut, Mail, Menu as MenuIcon, MessageSquareQuote, Mountain, Package, Settings, SlidersHorizontal, User, Users, X, BarChart3, Images, FolderTree, PanelsTopLeft,
@@ -18,15 +18,27 @@ const nav = [
     ['/admin/menus', 'Navigation & footer', ListTree], ['/admin/settings/site', 'Site settings', Settings], ['/admin/settings/lists', 'Lists & categories', SlidersHorizontal],
     ['/admin/settings/stats', 'Statistics', BarChart3], ['/admin/settings/packing', 'Packing list', Package], ['/admin/media', 'Media library', ImageIcon],
   ]],
-  ['Inbox', [['/admin/enquiries', 'Enquiries', Inbox], ['/admin/subscribers', 'Subscribers', Mail]]],
+  ['Inbox', [
+    ['/admin/enquiries', 'All enquiries', Inbox],
+    ['/admin/enquiries?type=booking', 'Trek bookings', Mountain],
+    ['/admin/enquiries?type=contact', 'Contact messages', Mail],
+    ['/admin/subscribers', 'Subscribers', Users],
+  ]],
   ['Account', [['/admin/account', 'My account', User]]],
 ]
 
 export default function AdminShell({ user, siteName, logo, children }) {
   const pathname = usePathname()
+  const searchParams = useSearchParams()
   const router = useRouter()
   const [open, setOpen] = useState(false)
-  const active = (href) => (href === '/admin' ? pathname === '/admin' : pathname === href || pathname.startsWith(`${href}/`))
+  const currentType = searchParams.get('type') || ''
+  const active = (href) => {
+    const [base, qs] = href.split('?')
+    if (qs) return pathname === base && new URLSearchParams(qs).get('type') === currentType
+    if (base === '/admin/enquiries' && currentType) return false
+    return base === '/admin' ? pathname === '/admin' : pathname === base || pathname.startsWith(`${base}/`)
+  }
   const logout = async () => { await fetch('/api/auth/logout', { method: 'POST' }); router.push('/admin/login'); router.refresh() }
   return (
     <ToastProvider>

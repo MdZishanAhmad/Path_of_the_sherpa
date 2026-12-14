@@ -12,8 +12,9 @@ async function isLoggedIn(req) {
 // The React website (another address) calls /api/public/*. Allowed origins: FRONTEND_URL (comma separated); "*" if not set.
 function corsHeaders(req) {
   const allowed = (process.env.FRONTEND_URL || '*').split(',').map((s) => s.trim().replace(/\/$/, '')).filter(Boolean)
-  const origin = req.headers.get('origin') || ''
-  const allow = allowed.includes('*') ? '*' : allowed.includes(origin) ? origin : allowed[0]
+  const origin = (req.headers.get('origin') || '').replace(/\/$/, '')
+  const isLocalDev = process.env.NODE_ENV !== 'production' && /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)
+  const allow = allowed.includes('*') ? '*' : (allowed.includes(origin) || isLocalDev) ? origin : allowed[0]
   return { 'Access-Control-Allow-Origin': allow, 'Access-Control-Allow-Methods': 'GET,POST,OPTIONS', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400', Vary: 'Origin' }
 }
 
