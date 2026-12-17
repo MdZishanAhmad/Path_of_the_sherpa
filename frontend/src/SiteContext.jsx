@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useState } from 'react'
-import { assetUrl, get } from './api.js'
+import { createContext, useCallback, useContext, useEffect, useRef, useState } from 'react'
+import { API, assetUrl, get } from './api.js'
 
 const Ctx = createContext(null)
 export const useSite = () => useContext(Ctx)
@@ -8,20 +8,39 @@ const readCachedLogo = () => {
   try { return localStorage.getItem('pos_boot_logo') || '' } catch { return '' }
 }
 
+const RETRY_DELAYS = [600, 1200, 2000, 3000]
+
 export function SiteProvider({ children }) {
   const [state, setState] = useState({ loading: true, error: null, data: null })
-  const load = useCallback(() => {
+  const timer = useRef(null)
+  const alive = useRef(true)
+
+  const load = useCallback((attempt = 0) => {
+    clearTimeout(timer.current)
     setState((s) => ({ ...s, loading: true, error: null }))
     get('/bootstrap', { fresh: true }).then((data) => {
+      if (!alive.current) return
       try {
         const logoUrl = data?.site?.logo?.lightImage || data?.site?.logo?.image || ''
         if (logoUrl) localStorage.setItem('pos_boot_logo', logoUrl)
         else localStorage.removeItem('pos_boot_logo')
       } catch { /* ignore */ }
       setState({ loading: false, error: null, data })
-    }).catch((error) => setState({ loading: false, error, data: null }))
+    }).catch((error) => {
+      if (!alive.current) return
+      if (attempt < RETRY_DELAYS.length) {
+        timer.current = setTimeout(() => load(attempt + 1), RETRY_DELAYS[attempt])
+        return
+      }
+      setState({ loading: false, error, data: null })
+    })
   }, [])
-  useEffect(() => { load() }, [load])
+
+  useEffect(() => {
+    alive.current = true
+    load(0)
+    return () => { alive.current = false; clearTimeout(timer.current) }
+  }, [load])
 
   // Favicon + theme come from Admin → Site settings.
   useEffect(() => {
@@ -64,8 +83,9 @@ export function SiteProvider({ children }) {
     return (
       <div className="boot"><div className="boot-box">
         <h1>We can’t reach the server</h1>
-        <p>The website content could not be loaded. If you are the site owner, check that the backend is running and that <code>VITE_API_URL</code> points to it.</p>
-        <button className="btn btn-dark" onClick={load}>Try again</button>
+        <p>The website content could not be loaded from <code>{API}</code>. Make sure the backend server is running (<code>npm run dev</code> in <code>backend</code>) and try again.</p>
+        {state.error?.message && <p style={{ fontSize: 13, opacity: 0.72 }}>{state.error.message}</p>}
+        <button className="btn btn-gold" onClick={() => load(0)}>Try again</button>
       </div></div>
     )
   }

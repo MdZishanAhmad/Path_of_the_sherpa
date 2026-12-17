@@ -2,18 +2,23 @@
 import { createContext, useCallback, useContext, useState } from 'react'
 
 // fetch wrapper for the admin API. Throws Error(message) on failure.
-export async function api(path, { method = 'GET', body } = {}) {
+export async function api(path, { method = 'GET', body, signal } = {}) {
   const res = await fetch(`/api/admin/${path}`, {
-    method, headers: body ? { 'Content-Type': 'application/json' } : undefined, body: body ? JSON.stringify(body) : undefined,
+    method,
+    cache: 'no-store',
+    signal,
+    headers: body ? { 'Content-Type': 'application/json' } : undefined,
+    body: body ? JSON.stringify(body) : undefined,
   })
   const data = await res.json().catch(() => ({}))
   if (res.status === 401) { window.location.href = '/admin/login'; throw new Error('Session expired') }
-  if (!res.ok) throw new Error(data.error || 'Something went wrong.')
+  if (!res.ok) throw new Error(data.error || `Request failed (${res.status})`)
   return data
 }
 
-export async function uploadFiles(fileList) {
+export async function uploadFiles(fileList, folder = '') {
   const fd = new FormData()
+  if (folder) fd.append('folder', folder)
   for (const f of fileList) fd.append('file', f)
   const res = await fetch('/api/admin/upload', { method: 'POST', body: fd })
   const data = await res.json().catch(() => ({}))

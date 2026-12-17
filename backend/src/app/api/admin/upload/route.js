@@ -19,6 +19,7 @@ const sniff = (b) =>
 
 export const POST = admin(async (req) => {
   const form = await req.formData()
+  const folder = String(form.get('folder') || '').trim().slice(0, 60)
   const files = form.getAll('file').filter((f) => typeof f === 'object' && f.arrayBuffer)
   if (!files.length) return json({ error: 'Choose at least one image.' }, 400)
   await mkdir(uploadDir(), { recursive: true })
@@ -32,7 +33,7 @@ export const POST = admin(async (req) => {
     const base = slugify(path.parse(f.name).name).slice(0, 40) || 'image'
     const filename = `${base}-${crypto.randomBytes(4).toString('hex')}${ext}`
     await writeFile(path.join(uploadDir(), filename), buf)
-    const row = await prisma.media.create({ data: { filename, originalName: f.name.slice(0, 120), mime: f.type, size: buf.length } })
+    const row = await prisma.media.create({ data: { filename, originalName: f.name.slice(0, 120), mime: f.type, size: buf.length, folder } })
     saved.push({ ...row, createdAt: row.createdAt.toISOString(), url: `/media/${filename}` })
   }
   return json({ files: saved }, 201)

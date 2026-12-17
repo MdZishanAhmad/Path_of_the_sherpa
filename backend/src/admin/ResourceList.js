@@ -1,6 +1,6 @@
 'use client'
 /* eslint-disable @next/next/no-img-element */
-import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { ArrowDown, ArrowUp, Download, ExternalLink, Pencil, Plus, Search, Star, Trash2, RotateCcw } from 'lucide-react'
@@ -21,30 +21,62 @@ export default function ResourceList({ name }) {
   const [filters, setFilters] = useState(() => (spType ? { type: spType } : {}))
   const [opts, setOpts] = useState({})
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState('')
+  const reqRef = useRef(null)
+  const mountedType = useRef(spType)
   const pageSize = 20
   const filtering = !!q || Object.values(filters).some(Boolean)
 
   useEffect(() => {
+    if (mountedType.current === spType) return
+    mountedType.current = spType
     setFilters(spType ? { type: spType } : {})
     setPage(1)
   }, [spType])
 
   // Dropdown values for "option" columns and filters (e.g. trek names, FAQ groups).
   useEffect(() => {
+    const controller = new AbortController()
     const need = new Set([...cfg.columns.filter((c) => c.optionsFrom).map((c) => c.optionsFrom), ...(cfg.filters || []).filter((f) => f.optionsFrom).map((f) => f.optionsFrom)])
-    need.forEach((n) => api(`options/${n}`).then((o) => setOpts((s) => ({ ...s, [n]: o }))).catch(() => {}))
+    need.forEach((n) => {
+      api(`options/${n}`, { signal: controller.signal })
+        .then((o) => setOpts((s) => ({ ...s, [n]: o })))
+        .catch(() => {})
+    })
+    return () => controller.abort()
   }, [cfg])
 
   const load = useCallback(async () => {
+    reqRef.current?.abort()
+    const controller = new AbortController()
+    reqRef.current = controller
     setLoading(true)
+    setError('')
     const p = new URLSearchParams()
     if (cfg.orderable) p.set('all', '1'); else { p.set('page', page); p.set('pageSize', pageSize) }
     if (q && !cfg.orderable) p.set('q', q)
     for (const [k, v] of Object.entries(filters)) if (v) p.set(k, v)
-    try { const d = await api(`${name}?${p}`); setRows(d.items); setTotal(d.total) } catch (e) { toast(e.message, 'error') }
-    setLoading(false)
+    try {
+      const d = await api(`${name}?${p}`, { signal: controller.signal })
+      if (controller.signal.aborted) return
+      setRows(d.items)
+      setTotal(d.total)
+    } catch (e) {
+      if (e?.name === 'AbortError' || controller.signal.aborted) return
+      setError(e.message || 'Could not load records.')
+      toast(e.message, 'error')
+    } finally {
+      if (!controller.signal.aborted) setLoading(false)
+    }
   }, [name, cfg.orderable, page, q, filters, toast])
-  useEffect(() => { const t = setTimeout(load, q ? 250 : 0); return () => clearTimeout(t) }, [load, q])
+
+  useEffect(() => {
+    const t = setTimeout(load, q ? 250 : 0)
+    return () => {
+      clearTimeout(t)
+      reqRef.current?.abort()
+    }
+  }, [load, q])
 
   const shown = useMemo(() => (cfg.orderable && q ? rows.filter((r) => JSON.stringify(r).toLowerCase().includes(q.toLowerCase())) : rows), [rows, q, cfg.orderable])
 
@@ -105,6 +137,13 @@ export default function ResourceList({ name }) {
         <span className="muted count">{cfg.orderable ? shown.length : total} {cfg.title.toLowerCase()}</span>
       </div>
 
+      {error && (
+        <div className="error-banner" role="alert">
+          <span>{error}</span>
+          <button type="button" className="btn small" onClick={load}>Retry</button>
+        </div>
+      )}
+
       <div className="card table-card">
         <table className="table">
           <thead><tr>{cfg.orderable && <th style={{ width: 70 }}>Order</th>}{cfg.columns.map((c) => <th key={c.key}>{c.label}</th>)}<th style={{ width: 1 }} /></tr></thead>
@@ -123,7 +162,7 @@ export default function ResourceList({ name }) {
                 </td>
               </tr>
             ))}
-            {!shown.length && <tr><td colSpan={cfg.columns.length + 2} className="empty-cell">{loading ? 'Loading…' : 'Nothing here yet.'}</td></tr>}
+            {!shown.length && <tr><td colSpan={cfg.columns.length + 2} className="empty-cell">{loading ? 'Loading…' : error ? 'Failed to load data.' : 'Nothing here yet.'}</td></tr>}
           </tbody>
         </table>
       </div>

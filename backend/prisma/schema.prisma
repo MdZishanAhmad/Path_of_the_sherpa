@@ -259,6 +259,7 @@ model Media {
   mime         String   @default("")
   size         Int      @default(0)
   alt          String   @default("")
+  folder       String   @default("")
   createdAt    DateTime @default(now())
 }
 

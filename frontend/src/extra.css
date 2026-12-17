@@ -1221,13 +1221,15 @@
 
 .wy-in {
   display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(280px, .85fr);
-  gap: clamp(30px, 5vw, 64px);
-  align-items: start;
+  grid-template-columns: minmax(0, 1.5fr) minmax(300px, .85fr);
+  gap: clamp(28px, 4.5vw, 56px);
+  align-items: stretch;
 }
 
 .wy-content {
   min-width: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 .wy-content h2 {
@@ -1238,7 +1240,7 @@
 .wy-lead {
   color: var(--muted);
   max-width: 56ch;
-  margin-bottom: 22px;
+  margin-bottom: 14px;
   font-size: 17px;
 }
 
@@ -1247,8 +1249,14 @@
   margin-bottom: 6px;
 }
 
+.wy-content .carousel-bar {
+  margin: 0 0 12px;
+}
+
 .wy-card {
-  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  padding: 24px 20px;
   border: 1px solid #e4ded1;
   border-radius: 18px;
   background: #fff;
@@ -1284,13 +1292,15 @@
 }
 
 .wy-photo {
-  position: sticky;
-  top: 110px;
+  position: relative;
+  height: 100%;
+  min-height: 440px;
 }
 
 .wy-photo img {
   width: 100%;
-  height: clamp(280px, 34vw, 420px);
+  height: 100%;
+  min-height: 440px;
   object-fit: cover;
   border-radius: 22px;
   box-shadow: var(--shadow-lg);
@@ -1302,9 +1312,11 @@
   bottom: 18px;
   right: 18px;
   display: grid;
+  gap: 2px;
   padding: 14px 18px;
   border-radius: 14px;
-  background: #fff;
+  background: rgba(255, 255, 255, .95);
+  backdrop-filter: blur(8px);
   box-shadow: var(--shadow);
 }
 
@@ -1326,11 +1338,14 @@
   .wy-photo {
     position: relative;
     top: 0;
+    height: auto;
+    min-height: 0;
     order: -1;
   }
 
   .wy-photo img {
-    height: 250px;
+    height: 260px;
+    min-height: 0;
   }
 }
 

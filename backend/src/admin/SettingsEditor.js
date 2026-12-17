@@ -9,15 +9,28 @@ export default function SettingsEditor({ settingKey }) {
   const def = settingSchemas[settingKey]
   const toast = useToast()
   const [value, setValue] = useState(null)
+  const [error, setError] = useState('')
   const [dirty, setDirty] = useState(false)
   const [saving, setSaving] = useState(false)
-  useEffect(() => { api(`settings/${settingKey}`).then(setValue).catch((e) => toast(e.message, 'error')) }, [settingKey, toast])
+  useEffect(() => {
+    const controller = new AbortController()
+    setError('')
+    api(`settings/${settingKey}`, { signal: controller.signal })
+      .then((d) => { if (!controller.signal.aborted) setValue(d) })
+      .catch((e) => {
+        if (e?.name === 'AbortError' || controller.signal.aborted) return
+        setError(e.message || 'Could not load settings.')
+        toast(e.message, 'error')
+      })
+    return () => controller.abort()
+  }, [settingKey, toast])
   useEffect(() => {
     if (!dirty) return undefined
     const warn = (e) => { e.preventDefault(); e.returnValue = '' }
     window.addEventListener('beforeunload', warn)
     return () => window.removeEventListener('beforeunload', warn)
   }, [dirty])
+  if (error) return <div className="error-banner" role="alert"><span>{error}</span><button type="button" className="btn small" onClick={() => window.location.reload()}>Retry</button></div>
   if (!value) return <p className="muted">Loading…</p>
   const save = async () => {
     setSaving(true)

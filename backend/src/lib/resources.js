@@ -75,8 +75,8 @@ export const RESOURCES = {
     fields: { email: 's', active: 'b' },
   },
   media: {
-    model: 'media', search: ['originalName', 'alt', 'filename'], orderBy: [{ createdAt: 'desc' }], noCreate: true,
-    fields: { alt: 's' },
+    model: 'media', search: ['originalName', 'alt', 'filename', 'folder'], filters: { folder: 's' }, orderBy: [{ createdAt: 'desc' }], noCreate: true,
+    fields: { alt: 's', folder: 's' },
     async afterDelete(row) { try { await unlink(path.join(uploadDir(), row.filename)) } catch { /* already gone */ } },
   },
 }

@@ -36,13 +36,19 @@ export default function MenuManager() {
   const [draft, setDraft] = useState(null)
   const [dirty, setDirty] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [loading, setLoading] = useState(true)
   const [newTitle, setNewTitle] = useState('')
 
   const load = useCallback(async (keep) => {
-    const d = (await api('menus')).map(fromApi)
-    setMenus(d)
-    const pick = d.find((m) => m.id === (keep ?? sel)) || d[0]
-    if (pick) { setSel(pick.id); setDraft(structuredClone(pick)); setDirty(false) }
+    setLoading(true)
+    try {
+      const d = (await api('menus')).map(fromApi)
+      setMenus(d)
+      const pick = d.find((m) => m.id === (keep ?? sel)) || d[0]
+      if (pick) { setSel(pick.id); setDraft(structuredClone(pick)); setDirty(false) }
+    } finally {
+      setLoading(false)
+    }
   }, [sel])
   useEffect(() => { load().catch((e) => toast(e.message, 'error')) }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -63,6 +69,8 @@ export default function MenuManager() {
     if (!window.confirm(`Delete the “${draft.title}” column?`)) return
     try { await api(`menus/${draft.id}`, { method: 'DELETE' }); toast('Deleted'); setSel(null); await load(null) } catch (e) { toast(e.message, 'error') }
   }
+
+  if (loading && !draft) return <p className="muted">Loading…</p>
 
   return (
     <>

@@ -15,16 +15,29 @@ export default function ResourceEditor({ name, id, schemaOverride, headingOverri
   const toast = useToast()
   const isNew = id === 'new'
   const [item, setItem] = useState(null)
+  const [error, setError] = useState('')
   const [dirty, setDirty] = useState(false)
   const [saving, setSaving] = useState(false)
 
   useEffect(() => {
-    if (isNew) { setItem({ ...structuredClone(cfg.defaults), ...(name === 'posts' ? { publishedAt: new Date().toISOString() } : {}) }); return }
-    api(`${name}/${id}`).then((r) => {
+    if (isNew) {
+      setError('')
+      setItem({ ...structuredClone(cfg.defaults), ...(name === 'posts' ? { publishedAt: new Date().toISOString() } : {}) })
+      return undefined
+    }
+    const controller = new AbortController()
+    setError('')
+    api(`${name}/${id}`, { signal: controller.signal }).then((r) => {
+      if (controller.signal.aborted) return
       if (name === 'pages') { const seed = pagesSeed.find((p) => p.slug === r.slug); r = { ...r, data: deepMerge(seed?.data || {}, r.data || {}), heroTitle: r.heroTitle || seed?.heroTitle || '', heroSub: r.heroSub ?? '' } }
       if (name === 'enquiries' && r.status === 'new') { api(`${name}/${id}`, { method: 'PUT', body: { status: 'read' } }).catch(() => {}); r = { ...r, status: 'read' } }
       setItem(r)
-    }).catch((e) => toast(e.message, 'error'))
+    }).catch((e) => {
+      if (e?.name === 'AbortError' || controller.signal.aborted) return
+      setError(e.message || 'Could not load item.')
+      toast(e.message, 'error')
+    })
+    return () => controller.abort()
   }, [name, id, isNew, cfg, toast])
 
   useEffect(() => {
@@ -35,6 +48,7 @@ export default function ResourceEditor({ name, id, schemaOverride, headingOverri
   }, [dirty])
 
   const schema = useMemo(() => schemaOverride || (cfg.schemaFor ? cfg.schemaFor(item) : cfg.schema), [cfg, item, schemaOverride])
+  if (error) return <div className="error-banner" role="alert"><span>{error}</span><Link className="btn small" href={`/admin/${name}`}>Back to {cfg.title}</Link></div>
   if (!item) return <p className="muted">Loading…</p>
 
   const save = async () => {
