@@ -157,3 +157,26 @@ details.group summary small { font-weight: 400; color: var(--mute); margin-left:
   border-radius: 12px;
   margin-bottom: 14px;
 }
+
+/* AI Trek Importer studio */
+.bot-grid { display: grid; grid-template-columns: minmax(300px, 1fr) minmax(360px, 1.35fr); gap: 18px; align-items: start; }
+.bot-col { display: grid; gap: 18px; min-width: 0; }
+.bot-type-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.bot-type-tabs .adm-tab { display: inline-flex; align-items: center; gap: 6px; }
+.bot-drop { display: grid; place-items: center; gap: 6px; text-align: center; padding: 26px 16px; border: 2px dashed #c5d1dc; border-radius: 12px; background: #f8fafc; cursor: pointer; transition: .15s; }
+.bot-drop:hover, .bot-drop.drag { border-color: var(--blue); background: #eef7fd; }
+.bot-queue { display: grid; gap: 10px; }
+.bot-q-item { border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+.bot-q-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: #fafcfd; }
+.bot-q-label { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13.5px; }
+.bot-q-body { padding: 12px 14px; border-top: 1px solid #eef2f6; display: grid; gap: 10px; }
+.bot-q-result { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.bot-flags { background: #fff8e8; border: 1px solid #f3dfae; border-radius: 10px; padding: 10px 12px; font-size: 13px; color: #784b06; }
+.bot-flags b { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 4px; }
+.bot-flags ul { margin: 4px 0 0; padding-left: 18px; }
+.bot-checks { display: flex; flex-wrap: wrap; gap: 6px; }
+.bot-chk { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; padding: 3px 9px; border-radius: 99px; background: #f1f5f8; color: var(--mute); }
+.bot-chk.ok { background: #e1f5ea; color: #17703f; }
+.spin { animation: bot-spin 1s linear infinite; }
+@keyframes bot-spin { to { transform: rotate(360deg); } }
+@media (max-width: 960px) { .bot-grid { grid-template-columns: 1fr; } }

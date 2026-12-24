@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { usePathname, useRouter, useSearchParams } from 'next/navigation'
 import { useState } from 'react'
 import {
-  BookOpen, Compass, MapPinned, Footprints, ExternalLink, FileText, HelpCircle, Image as ImageIcon, Inbox, LayoutDashboard, ListTree, LogOut, Mail, Menu as MenuIcon, MessageSquareQuote, Mountain, Package, Settings, SlidersHorizontal, User, Users, X, BarChart3, Images, FolderTree, PanelsTopLeft,
+  BookOpen, Compass, MapPinned, Footprints, ExternalLink, FileText, HelpCircle, Image as ImageIcon, Inbox, LayoutDashboard, ListTree, LogOut, Mail, Menu as MenuIcon, MessageSquareQuote, Mountain, Package, Settings, SlidersHorizontal, Sparkles, User, Users, X, BarChart3, Images, FolderTree, PanelsTopLeft,
 } from 'lucide-react'
 import { ToastProvider, frontUrl } from './client'
 
@@ -11,7 +11,7 @@ const nav = [
   ['', [['/admin', 'Dashboard', LayoutDashboard]]],
   ['Content', [
     ['/admin/homepage-hero', 'Homepage hero', PanelsTopLeft],
-    ['/admin/pages', 'Pages', FileText], ['/admin/treks', 'Treks', Mountain], ['/admin/regions', 'Regions', MapPinned], ['/admin/activities', 'Activities', Footprints], ['/admin/posts', 'Blog posts', BookOpen], ['/admin/team', 'Team & guides', Users],
+    ['/admin/pages', 'Pages', FileText], ['/admin/treks', 'Treks', Mountain], ['/admin/treks/import', 'AI Trek Importer', Sparkles], ['/admin/regions', 'Regions', MapPinned], ['/admin/activities', 'Activities', Footprints], ['/admin/posts', 'Blog posts', BookOpen], ['/admin/team', 'Team & guides', Users],
     ['/admin/reviews', 'Reviews', MessageSquareQuote], ['/admin/faqs', 'FAQs', HelpCircle], ['/admin/faq-groups', 'FAQ groups', FolderTree], ['/admin/gallery', 'Gallery', Images],
   ]],
   ['Website', [
@@ -37,6 +37,7 @@ export default function AdminShell({ user, siteName, logo, children }) {
     const [base, qs] = href.split('?')
     if (qs) return pathname === base && new URLSearchParams(qs).get('type') === currentType
     if (base === '/admin/enquiries' && currentType) return false
+    if (base === '/admin/treks' && pathname === '/admin/treks/import') return false
     return base === '/admin' ? pathname === '/admin' : pathname === base || pathname.startsWith(`${base}/`)
   }
   const logout = async () => { await fetch('/api/auth/logout', { method: 'POST' }); router.push('/admin/login'); router.refresh() }

@@ -3,7 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
-import { ArrowDown, ArrowUp, Download, ExternalLink, Pencil, Plus, Search, Star, Trash2, RotateCcw } from 'lucide-react'
+import { ArrowDown, ArrowUp, Download, ExternalLink, Pencil, Plus, Search, Sparkles, Star, Trash2, RotateCcw } from 'lucide-react'
 import { api, frontUrl, useToast } from './client'
 import { ADMIN } from './config'
 
@@ -123,6 +123,7 @@ export default function ResourceList({ name }) {
         <div><h1>{cfg.title}</h1>{cfg.intro && <p className="muted">{cfg.intro}</p>}</div>
         <div className="head-actions">
           {cfg.exportUrl && <a className="btn" href={cfg.exportUrl}><Download size={15} /> Export CSV</a>}
+          {name === 'treks' && <Link className="btn" href="/admin/treks/import"><Sparkles size={15} /> AI Import</Link>}
           {!cfg.noCreate && <Link className="btn primary" href={`/admin/${name}/new`}><Plus size={15} /> {cfg.newLabel || 'Add new'}</Link>}
         </div>
       </div>
